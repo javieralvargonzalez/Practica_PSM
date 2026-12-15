@@ -36,6 +36,7 @@ public class Main {
 
             System.out.println(Dibujo.etapa(partida.getErrores()));
             System.out.println(partida.getPalabraOculta());
+            System.out.println(partida.getMensajeFinal());
             
             teclado.close();
     }

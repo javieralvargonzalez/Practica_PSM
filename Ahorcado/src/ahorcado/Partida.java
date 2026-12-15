@@ -72,4 +72,14 @@ public class Partida {
     public boolean haPerdido() {
         return errores >= MAX_ERRORES;
     }
+    
+    public String getMensajeFinal() {
+        if (estaCompleta()) {
+            return "Enhorabuena! Has ganado.";
+        }
+        if (haPerdido()) {
+            return "Has perdido. La palabra era: " + palabra;
+        }
+        return "La partida no ha terminado.";
+    }
 }
