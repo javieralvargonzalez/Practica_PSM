@@ -9,8 +9,10 @@ public class Main {
         Partida partida = new Partida(lista.elegirPalabra());
         Scanner teclado = new Scanner(System.in);
 
-            while (!partida.estaCompleta()) {
+            while (!partida.estaCompleta() && !partida.haPerdido()) {
+            	System.out.println(Dibujo.etapa(partida.getErrores()));
                 System.out.println(partida.getPalabraOculta());
+                System.out.println("Errores: " + partida.getErrores() + "/" + Partida.MAX_ERRORES);
                 System.out.print("Introduce una letra: ");
                 if (!teclado.hasNextLine()) {
                     break;
@@ -32,7 +34,9 @@ public class Main {
                 }
             }
 
+            System.out.println(Dibujo.etapa(partida.getErrores()));
             System.out.println(partida.getPalabraOculta());
+            
             teclado.close();
     }
 }

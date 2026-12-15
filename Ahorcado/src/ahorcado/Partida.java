@@ -5,10 +5,13 @@ import java.util.Set;
 
 public class Partida {
 
+	public static final int MAX_ERRORES = 6;
+	
     private final String palabra;
     private final boolean[] descubiertas;
     private final Set<Character> letrasProbadas = new HashSet<>();
-
+    private int errores = 0;
+    
     public Partida(String palabra) {
         this.palabra = palabra;
         this.descubiertas = new boolean[palabra.length()];
@@ -29,8 +32,6 @@ public class Partida {
         return sb.toString();
     }
     
-    
-    
     public boolean yaProbada(char letra) {
         return letrasProbadas.contains(Character.toLowerCase(letra));
     }
@@ -44,6 +45,9 @@ public class Partida {
                 descubiertas[i] = true;
                 acierto = true;
             }
+        }
+        if (!acierto) {
+            errores++;
         }
         return acierto;
     }
@@ -60,4 +64,12 @@ public class Partida {
     public String getPalabra() {
         return palabra;
     } 
+    
+    public int getErrores() {
+        return errores;
+    }
+    
+    public boolean haPerdido() {
+        return errores >= MAX_ERRORES;
+    }
 }
