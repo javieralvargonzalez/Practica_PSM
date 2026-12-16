@@ -5,9 +5,33 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        ListaPalabras lista = new ListaPalabras();
-        Partida partida = new Partida(lista.elegirPalabra());
         Scanner teclado = new Scanner(System.in);
+        ListaPalabras lista = new ListaPalabras();
+        
+        System.out.println("1. Jugar contra el sistema");
+        System.out.println("2. Jugar dos jugadores");
+        System.out.print("Elige modo: ");
+        boolean dosJugadores = teclado.nextLine().trim().equals("2");
+        
+        int rondas = 1;
+        if (dosJugadores) {
+            rondas = 2;
+        }
+        
+        
+        Roles roles = new Roles("Jugador 1", "Jugador 2");
+
+        for (int ronda = 1; ronda <= rondas; ronda++) {
+            Partida partida;
+            if (dosJugadores) {
+                System.out.println("Ronda " + ronda);
+                partida = new Partida(pedirPalabra(roles, teclado));
+                limpiarPantalla();
+                System.out.println(roles.getAdivinador() + ", te toca adivinar.");
+            } else {
+                partida = new Partida(lista.elegirPalabra());
+            }
+ 
 
             while (!partida.estaCompleta() && !partida.haPerdido()) {
             	System.out.println(Dibujo.etapa(partida.getErrores()));
@@ -38,6 +62,25 @@ public class Main {
             System.out.println(partida.getPalabraOculta());
             System.out.println(partida.getMensajeFinal());
             
-            teclado.close();
+            roles.alternar();
+           
+        }
+            
+        teclado.close();
     }
+        
+        private static String pedirPalabra(Roles roles, Scanner teclado) {
+            String palabra = "";
+            while (!PalabraSecreta.esValida(palabra)) {
+                System.out.print(roles.getProponente() + ", escribe la palabra secreta: ");
+                palabra = teclado.nextLine().trim().toLowerCase();
+            }
+            return palabra;
+        }
+
+        private static void limpiarPantalla() {
+            for (int i = 0; i < 40; i++) {
+                System.out.println();
+            }
+        }
 }
