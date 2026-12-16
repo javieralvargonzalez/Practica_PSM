@@ -15,12 +15,14 @@ public class Main {
         
         int rondas = 1;
         if (dosJugadores) {
-            rondas = 2;
+            rondas = 5;
         }
         
         
         Roles roles = new Roles("Jugador 1", "Jugador 2");
 
+        Marcador marcador = new Marcador("Jugador 1", "Jugador 2");
+        
         for (int ronda = 1; ronda <= rondas; ronda++) {
             Partida partida;
             if (dosJugadores) {
@@ -62,8 +64,26 @@ public class Main {
             System.out.println(partida.getPalabraOculta());
             System.out.println(partida.getMensajeFinal());
             
+            if (dosJugadores) {
+                if (partida.estaCompleta()) {
+                    marcador.sumarPunto(roles.getAdivinador());
+                } else if (partida.haPerdido()) {
+                    marcador.sumarPunto(roles.getProponente());
+                }
+                System.out.println("Marcador: " + marcador.getResumen());
+            }
+
             roles.alternar();
+
+            if (marcador.hayGanador()) {
+                break;
+            }
            
+        }
+        
+        
+        if (marcador.hayGanador()) {
+            System.out.println("El ganador es " + marcador.getGanador() + ".");
         }
             
         teclado.close();
